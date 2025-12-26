@@ -1,0 +1,96 @@
+# general settings
+name: mysr_v3_10block
+model_type: mysr_v3_10block
+scale: &scale_value 2
+num_gpu: 1
+manual_seed: 10
+phase: eval
+is_train: False
+datasets:
+  test_1:  # the 1st test dataset
+    name: Set5
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set5/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set5/LR_bicubic/X2
+    filename_tmpl: '{}x2'
+
+
+  test_2:  # the 2nd test dataset
+    name: Set14
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set14/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set14/LR_bicubic/X2
+    filename_tmpl: '{}x2'
+
+#
+  test_3:  # the 3rd test dataset
+    name: BSD100
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/B100/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/B100/LR_bicubic/X2
+    filename_tmpl: '{}x2'
+
+
+  test_4:  # the 4th test dataset
+    name: Urban100
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/Urban100/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/Urban100/LR_bicubic/X2
+    filename_tmpl: '{}x2'
+
+
+  test_5:  # the 5th test dataset
+    name: Manga109
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/Manga109/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/Manga109/LR_bicubic/X2
+    filename_tmpl: '{}_LRBI_x2'
+  test_6: # the 6th test dataset
+    name: visualize
+    phase: eval
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/test/HR
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/test/LR
+    filename_tmpl: '{}x2'
+
+# network structures
+network_g:
+  type: RLFN
+  model_path: /home/user21312236/user24215442/sisr_0524/pipeline/model/mysr_tradition.py
+  model_settings:
+    in_channels: 3
+
+
+# path
+pth_path:
+  pretrain_network: /home/user21312236/user24215442/sisr_0524/pipeline/pth/mysr_x2_10_400000.pth
+  strict_load: true
+  log: eval_log
+
+
+# validation settings
+val:
+  save_img: True
+  visualization_file: /home/user21312236/user24215442/sisr_0524/pipeline/pic/
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metric:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 2
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: true

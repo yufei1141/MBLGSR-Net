@@ -1,0 +1,186 @@
+2025-08-26 21:34:47,588 INFO: 
+  name: lscov_nowbest
+  model_type: lsconv_nowbest IRModel
+  scale: 2
+  num_gpu: 1
+  manual_seed: 10
+  phase: eval
+  is_train: False
+  network_g:[
+    model_path: F:\\python\\sisr\\sisr_pipeline_0524\\basicsr\\model_zoo\\lsnet\\lsconv_bing.py
+    model_settings:[
+      in_channels: 3
+    ]
+  ]
+  pth_path:[
+    pretrain_network: F:\\python\\sisr\\sisr_pipeline_0524\\pth\\lsconv_bing_latest.pth
+    strict_load: True
+    log: eval_log
+  ]
+  val:[
+    save_img: True
+    visualization_file: F:\\python\\sisr\\sisr_pipeline_0524\\pic
+    suffix: None
+    metric:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 3
+        test_y_channel: True
+      ]
+      ssim:[
+        type: calculate_ssim
+        crop_border: 3
+        test_y_channel: True
+      ]
+    ]
+  ]
+  datasets:[
+    test_1:[
+      name: Set5
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\Set5\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\Set5\\LR_bicubic\\X2
+      filename_tmpl: {}x2
+    ]
+    test_2:[
+      name: Set14
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\Set14\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\Set14\\LR_bicubic\\X2
+      filename_tmpl: {}x2
+    ]
+    test_3:[
+      name: BSD100
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\B100\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\B100\\LR_bicubic\\X2
+      filename_tmpl: {}x2
+    ]
+    test_4:[
+      name: Urban100
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\Urban100\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\Urban100\\LR_bicubic\\X2
+      filename_tmpl: {}x2
+    ]
+    test_5:[
+      name: Manga109
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\Manga109\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\Manga109\\LR_bicubic\\X2
+      filename_tmpl: {}_LRBI_x2
+    ]
+    test_6:[
+      name: visualize
+      phase: eval
+      scale: 2
+      type: PairedImageDataset
+      dataroot_gt: F:\\dataset\\sr_v2\\SR\\SR\\test\\HR
+      dataroot_lq: F:\\dataset\\sr_v2\\SR\\SR\\test\\LR
+      filename_tmpl: {}x2
+    ]
+  ]
+
+2025-08-26 21:34:47,589 INFO: Dataset [PairedImageDataset] - Set5 is built.
+2025-08-26 21:34:47,589 INFO: Number of test images in Set5: 5
+2025-08-26 21:34:47,591 INFO: Dataset [PairedImageDataset] - Set14 is built.
+2025-08-26 21:34:47,591 INFO: Number of test images in Set14: 14
+2025-08-26 21:34:47,598 INFO: Dataset [PairedImageDataset] - BSD100 is built.
+2025-08-26 21:34:47,598 INFO: Number of test images in BSD100: 100
+2025-08-26 21:34:47,606 INFO: Dataset [PairedImageDataset] - Urban100 is built.
+2025-08-26 21:34:47,606 INFO: Number of test images in Urban100: 100
+2025-08-26 21:34:47,614 INFO: Dataset [PairedImageDataset] - Manga109 is built.
+2025-08-26 21:34:47,614 INFO: Number of test images in Manga109: 109
+2025-08-26 21:34:47,615 INFO: Dataset [PairedImageDataset] - visualize is built.
+2025-08-26 21:34:47,615 INFO: Number of test images in visualize: 8
+2025-08-26 21:34:47,674 INFO: Network [lsconv_bing] is created from F:\\python\\sisr\\sisr_pipeline_0524\\basicsr\\model_zoo\\lsnet\\lsconv_bing.py.
+2025-08-26 21:34:47,841 INFO: Network: lsconv_bing, with parameters: 740,165
+2025-08-26 21:34:47,841 INFO: lsconv_bing(
+  (patch_embed): Conv2d(3, 60, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (blocks): ModuleList(
+    (0-24): 25 x Block(
+      (norm1): LayerNorm2d(
+        (ln): LayerNorm((60,), eps=1e-06, elementwise_affine=True)
+      )
+      (atten): LSConv(
+        (eca): ECA(
+          (avg): AdaptiveAvgPool2d(output_size=1)
+          (conv): Conv1d(1, 1, kernel_size=(3,), stride=(1,), padding=(1,), bias=False)
+        )
+        (proj_in1): Conv2d(60, 60, kernel_size=(1, 1), stride=(1, 1))
+        (proj_in2): Conv2d(60, 60, kernel_size=(1, 1), stride=(1, 1))
+        (proj_out): Conv2d(60, 60, kernel_size=(1, 1), stride=(1, 1))
+        (conv1x1_1): Conv2d(15, 15, kernel_size=(1, 1), stride=(1, 1), groups=15)
+        (conv1x1_2): Conv2d(15, 15, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=15)
+        (conv3x3_1): Conv2d(15, 15, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=15)
+        (conv3x3_2): Conv2d(15, 15, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=15)
+        (conv5x5_1): Conv2d(15, 15, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=15)
+        (conv5x5_2): Conv2d(15, 15, kernel_size=(7, 7), stride=(1, 1), padding=(3, 3), groups=15)
+        (conv7x7_1): Conv2d(15, 15, kernel_size=(7, 7), stride=(1, 1), padding=(3, 3), groups=15)
+        (conv7x7_2): Conv2d(15, 15, kernel_size=(9, 9), stride=(1, 1), padding=(4, 4), groups=15)
+        (gate1_1): Conv2d(15, 15, kernel_size=(3, 3), stride=(1, 1), padding=(2, 2), dilation=(2, 2), groups=15)
+        (gate2_1): Conv2d(15, 15, kernel_size=(5, 5), stride=(1, 1), padding=(4, 4), dilation=(2, 2), groups=15)
+        (gate3_1): Conv2d(15, 15, kernel_size=(7, 7), stride=(1, 1), padding=(6, 6), dilation=(2, 2), groups=15)
+        (gate4_1): Conv2d(15, 15, kernel_size=(9, 9), stride=(1, 1), padding=(8, 8), dilation=(2, 2), groups=15)
+      )
+      (mlp): SimpleGate(
+        (conv1): Conv2d(60, 120, kernel_size=(1, 1), stride=(1, 1))
+        (conv2): Conv2d(60, 60, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+  )
+  (tail): ESA(
+    (conv1): Conv2d(60, 30, kernel_size=(1, 1), stride=(1, 1))
+    (conv_f): Conv2d(30, 30, kernel_size=(1, 1), stride=(1, 1))
+    (conv2): Conv2d(30, 30, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    (conv3): Conv2d(30, 30, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (conv4): Conv2d(30, 60, kernel_size=(1, 1), stride=(1, 1))
+    (sigmoid): Sigmoid()
+  )
+  (upshample): Sequential(
+    (0): Conv2d(60, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+    (1): PixelShuffle(upscale_factor=2)
+  )
+)
+2025-08-26 21:34:47,890 INFO: Loading lsconv_bing model from F:\\python\\sisr\\sisr_pipeline_0524\\pth\\lsconv_bing_latest.pth, with param key: [params].
+2025-08-26 21:34:48,038 INFO: Model [SRBaseModel] is created.
+2025-08-26 21:34:48,038 INFO: Testing Set5...
+2025-08-26 21:34:51,119 INFO: Validation Set5
+	 # psnr: 38.0988	Best: 38.0988 @ lscov_nowbest iter
+	 # ssim: 0.9609	Best: 0.9609 @ lscov_nowbest iter
+
+2025-08-26 21:34:51,120 INFO: Testing Set14...
+2025-08-26 21:34:55,940 INFO: Validation Set14
+	 # psnr: 33.7279	Best: 33.7279 @ lscov_nowbest iter
+	 # ssim: 0.9188	Best: 0.9188 @ lscov_nowbest iter
+
+2025-08-26 21:34:55,940 INFO: Testing BSD100...
+2025-08-26 21:35:16,048 INFO: Validation BSD100
+	 # psnr: 32.2462	Best: 32.2462 @ lscov_nowbest iter
+	 # ssim: 0.9007	Best: 0.9007 @ lscov_nowbest iter
+
+2025-08-26 21:35:16,048 INFO: Testing Urban100...
+2025-08-26 21:36:54,792 INFO: Validation Urban100
+	 # psnr: 32.3869	Best: 32.3869 @ lscov_nowbest iter
+	 # ssim: 0.9306	Best: 0.9306 @ lscov_nowbest iter
+
+2025-08-26 21:36:54,796 INFO: Testing Manga109...
+2025-08-26 21:38:58,755 INFO: Validation Manga109
+	 # psnr: 39.1315	Best: 39.1315 @ lscov_nowbest iter
+	 # ssim: 0.9780	Best: 0.9780 @ lscov_nowbest iter
+
+2025-08-26 21:38:58,759 INFO: Testing visualize...
+2025-08-26 21:39:06,414 INFO: Validation visualize
+	 # psnr: 33.1254	Best: 33.1254 @ lscov_nowbest iter
+	 # ssim: 0.9401	Best: 0.9401 @ lscov_nowbest iter
+

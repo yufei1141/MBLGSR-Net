@@ -1,0 +1,103 @@
+# general settings for image SR training
+name: &model_name  lsconv                     ###########
+model_type:  lsconv                                      #################
+scale: &scale_value 2
+num_gpu: 1
+manual_seed: 10
+is_train: True
+rank: 0
+world_size: 1
+dist: ~
+phase: train
+# dataset and data loader settings
+datasets:
+  train:
+    phase: train
+    task: SR
+    name: DF2K
+    dataroot_gt:
+       /home/user21312236/user24215442/sisr_0524/dataset/DF2K/DF2K/HR/
+    dataroot_lq:
+       /home/user21312236/user24215442/sisr_0524/dataset/DF2K/DF2K/LR_bicubic/X2
+    filename_tmpl: '{}x2'  #
+
+    gt_size: 256
+    use_hflip: true
+    use_rot: true
+    scale: *scale_value
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 16
+    batch_size_per_gpu: 4
+    dataset_enlarge_ratio: 10            ##############
+    prefetch_mode: ~
+
+  val:
+    phase: val
+    name: set5
+    scale: *scale_value
+    type: PairedImageDataset
+    dataroot_gt: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set5/HR/
+    dataroot_lq: /home/user21312236/user24215442/sisr_0524/dataset/SR/Set5/LR_bicubic/X2/
+    filename_tmpl: '{}x2'
+
+
+# network structures
+network_g:
+  model_path: /home/user21312236/user24215442/sisr_0524/pipeline/model/lsconv.py    ##############
+  model_settings:
+    in_channels: 3
+
+
+
+# path
+pth_path:
+  pth_path: /home/user21312236/user24215442/sisr_0524/pipeline/pth
+  training_states: /home/user21312236/user24215442/sisr_0524/pipeline/training_state
+  strict_load: true
+  pretrain_network: ~
+  log: train_log
+
+# training settings
+train:
+  optim_g:
+    type: Adam
+    lr: !!float 2e-4
+    weight_decay: 0
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: MultiStepLR
+    milestones: [200000, 280000, 360000, 400000]
+    gamma: 0.5
+
+  total_iter: 400000      #bitch_size *epoch
+  warmup_iter: -1  # no warm up
+
+  # losses
+  pixel_opt:
+    type: nn.L1Loss     # or nn.MSELoss
+
+# validation settings
+val:
+  val_freq: !!float 2e4
+  save_img: false
+
+  metric:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 2
+      test_y_channel: true
+resume:
+  resume_training: False
+  state_file: F:\\python\\sisr\\pipeline\\training_state\\200000.state
+  ignore_resume_networks: ~
+# logging settings
+logger:
+  print_freq: !!float 1e3
+  save_checkpoint_freq: !!float 1e5
+  use_tb_logger: false
+  wandb:
+    project: ~
+    resume_id: ~
